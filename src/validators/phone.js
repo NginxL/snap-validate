@@ -11,6 +11,12 @@ const phone = (value, format = 'us') => {
   return new BaseValidator(value)
     .required('Phone number is required')
     .custom((val) => {
+      // required() already reports a missing value; don't add a second
+      // 'Invalid phone number format' error for the same empty field.
+      if (val === null || val === undefined || val === '') {
+        return true;
+      }
+
       const cleaned = String(val).replace(/[^+0-9]/g, '');
       const regex = phoneRegex[format] || phoneRegex.simple;
 

@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] - 2026-11-03
+
+### Added
+
+- **Typed `toStandardSchema`** - `toStandardSchema<Signup>({ ... })` now carries your data type into tRPC, Hono, TanStack Form, React Hook Form and `safeParse`. Previously TypeScript users got `unknown`, which made typed framework code awkward. The input type defaults to the output type (`toStandardSchema<Output, Input = Output>`). Type definitions only; code that doesn't pass a type is unchanged.
+- **Integration recipes** - Tested guides for [React Hook Form](docs/recipes/react-hook-form.md), [TanStack Form](docs/recipes/tanstack-form.md), [tRPC](docs/recipes/trpc.md), [Hono](docs/recipes/hono.md) and [Express](docs/recipes/express.md), linked from the README and the website.
+
+### Fixed
+
+- **Empty phone numbers reported two errors** - `validators.phone('')` returned both "Phone number is required" and "Invalid phone number format". It now returns only the first, matching how `creditCard` handles empty input.
+
+### Security
+
+- Development dependencies only: `glob` and `minimatch` are overridden to their patched releases (GHSA-3g3m-2fjr-6pw4, GHSA-g3hv-75wg-m249). A low-severity `deepmerge` advisory remains in Jest's config loader; no patched version exists, and it isn't reachable from this project's own config.
+
 ## [0.5.0] - 2026-10-24
 
 ### Added

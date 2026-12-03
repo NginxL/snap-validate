@@ -357,10 +357,15 @@ declare module 'snap-validate' {
    * - Pass a snap-validate Schema object for object validation; issues carry
    *   a `path` of [fieldName], and the success value is a shallow copy of the
    *   input with transform()ed field values applied.
+   *
+   * snap-validate can't infer types from runtime validators, so pass the
+   * data type if you want it typed in tools such as tRPC, Hono or TanStack
+   * Form: `toStandardSchema<Signup>({ ... })`. The input type defaults to the
+   * output type; pass both if they differ. Both default to `unknown`.
    */
-  export function toStandardSchema(
+  export function toStandardSchema<Output = unknown, Input = Output>(
     input: ValidationFunction | Schema
-  ): StandardSchemaV1<unknown, unknown>;
+  ): StandardSchemaV1<Input, Output>;
 
   /**
    * Error details returned by safeParse / safeParseAsync on failure.

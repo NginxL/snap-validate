@@ -142,6 +142,35 @@ if (inferred.success) {
   type _num = Expect<Equal<typeof inferred.data, number>>;
 }
 
+// toStandardSchema<T>() carries T through to consumers and to safeParse.
+interface Signup {
+  email: string;
+  age: number;
+}
+const typedStd = toStandardSchema<Signup>(userSchema);
+type _typedStd = Expect<
+  Equal<typeof typedStd, StandardSchemaV1<Signup, Signup>>
+>;
+const mixedStd = toStandardSchema<Signup, { email: string; age: string }>(
+  userSchema
+);
+type _mixedIn = Expect<
+  Equal<
+    StandardSchemaV1.InferInput<typeof mixedStd>,
+    { email: string; age: string }
+  >
+>;
+type _typedOut = Expect<
+  Equal<StandardSchemaV1.InferOutput<typeof typedStd>, Signup>
+>;
+const typedStdParse = safeParse(typedStd, {});
+if (typedStdParse.success) {
+  const age: number = typedStdParse.data.age;
+  // @ts-expect-error - Signup has no 'name'
+  typedStdParse.data.name;
+  void age;
+}
+
 const parsedAsync = safeParseAsync(
   (v) => validators.email(String(v)),
   'a@b.com'

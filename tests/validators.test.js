@@ -243,6 +243,19 @@ describe('Snap Validate Tests', () => {
       expect(result.errors).toContain('Phone number is required');
     });
 
+    test('should report only one error for an empty phone', () => {
+      expect(validators.phone('').validate().errors).toEqual([
+        'Phone number is required'
+      ]);
+      expect(validators.phone(null).validate().errors).toEqual([
+        'Phone number is required'
+      ]);
+    });
+
+    test('should accept an empty optional phone', () => {
+      expect(validators.phone('').optional().validate().isValid).toBe(true);
+    });
+
     test('should use simple format for unknown format', () => {
       const result = validators.phone('1234567890', 'unknown').validate();
       expect(result.isValid).toBe(true);

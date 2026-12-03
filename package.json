@@ -127,5 +127,10 @@
       "path": "src/index.js",
       "limit": "5 kB"
     }
-  ]
+  ],
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true,
+    "fsevents@2.3.3": true
+  }
 }
