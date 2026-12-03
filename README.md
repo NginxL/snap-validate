@@ -38,6 +38,8 @@ const form = useForm({ resolver: standardSchemaResolver(signup) });
 // errors.email.message -> 'Invalid email format'
 ```
 
+Step-by-step recipes, each tested against the framework's current release: [React Hook Form](docs/recipes/react-hook-form.md), [TanStack Form](docs/recipes/tanstack-form.md), [tRPC](docs/recipes/trpc.md), [Hono](docs/recipes/hono.md) and [Express](docs/recipes/express.md).
+
 ### Why snap-validate?
 
 - **Presets for the fields forms actually have.** Email, phone (US and international), credit card with a Luhn check, US/Canadian/UK postcodes, and configurable password rules. No regexes to write or maintain.
