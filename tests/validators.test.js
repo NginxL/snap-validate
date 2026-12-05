@@ -1182,10 +1182,29 @@ describe('Snap Validate Tests', () => {
       });
 
       test('should reject input too long', async () => {
+        const { MAX_INPUT_LENGTH } = require('../src/utils/safeRegex');
         const regex = /^\d+$/;
-        const longInput = 'a'.repeat(10001);
+        const longInput = 'a'.repeat(MAX_INPUT_LENGTH + 1);
         await expect(safeRegexTest(regex, longInput)).rejects.toThrow(
           'Input too long for regex validation'
+        );
+      });
+
+      test('should reject an unsafe regex before matching', async () => {
+        await expect(safeRegexTest(/(a+)+/, 'aaaa')).rejects.toThrow(
+          'Unsafe regex pattern detected'
+        );
+      });
+
+      test('should reject when regex execution throws', async () => {
+        const regex = {
+          toString: () => '/safe/',
+          test: () => {
+            throw new Error('regex execution failed');
+          }
+        };
+        await expect(safeRegexTest(regex, 'input')).rejects.toThrow(
+          'regex execution failed'
         );
       });
 

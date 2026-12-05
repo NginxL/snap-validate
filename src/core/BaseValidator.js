@@ -6,6 +6,7 @@
 
 const { ValidationResult } = require('./ValidationResult');
 const {
+  MAX_INPUT_LENGTH,
   isRegexSafe,
   safeRegexTest,
   safeRegexTestSync
@@ -437,7 +438,7 @@ class BaseValidator {
       if (this.value != null && this.value !== '') {
         const stringValue = String(this.value);
 
-        if (stringValue.length > 10000) {
+        if (stringValue.length > MAX_INPUT_LENGTH) {
           return new ValidationResult(false, [
             this._formatError('Input too long for pattern validation')
           ]);

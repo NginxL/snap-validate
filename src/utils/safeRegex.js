@@ -69,4 +69,9 @@ const safeRegexTestSync = (regex, str, maxLength = MAX_INPUT_LENGTH) => {
   return regex.test(str);
 };
 
-module.exports = { isRegexSafe, safeRegexTest, safeRegexTestSync };
+module.exports = {
+  MAX_INPUT_LENGTH,
+  isRegexSafe,
+  safeRegexTest,
+  safeRegexTestSync
+};
